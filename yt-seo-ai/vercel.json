@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "functions": {
+    "api/generate.js": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "api/regenerate.js": {
+      "memory": 512,
+      "maxDuration": 30
+    }
+  }
+}

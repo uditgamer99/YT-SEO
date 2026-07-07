@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>YT SEO AI — Turn any video into a full SEO package</title>
+<meta name="description" content="Upload a video and get AI-generated YouTube titles, descriptions, hashtags, tags, and a full SEO breakdown in seconds." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="signal-bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <span class="brand-name">YT SEO <b>AI</b></span>
+  </div>
+  <span class="brand-tag">transcript → titles → traffic</span>
+</header>
+
+<main class="app">
+
+  <!-- ============ HERO / UPLOAD ============ -->
+  <section class="panel hero" id="upload-section">
+    <p class="eyebrow">01 · upload</p>
+    <h1>Feed it your video.<br>Walk away with its SEO.</h1>
+    <p class="hero-sub">Drop an MP4, MOV, or WEBM. We extract the audio, transcribe it, and hand the transcript to a Groq-powered SEO strategist.</p>
+
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload video">
+      <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm" hidden />
+      <div class="dropzone-inner" id="dropzoneInner">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4M12 4L7 9M12 4l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <p class="dz-title">Tap to choose a video</p>
+        <p class="dz-sub">or drag one in · max 45MB</p>
+      </div>
+    </div>
+
+    <div class="file-chip" id="fileChip" hidden>
+      <span id="fileName">—</span>
+      <button class="chip-x" id="clearFile" aria-label="Remove file">✕</button>
+    </div>
+
+    <button class="btn-primary" id="processBtn" disabled>Analyze video</button>
+    <p class="error-line" id="uploadError" hidden></p>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section class="panel progress-panel" id="progress-section" hidden>
+    <p class="eyebrow">02 · processing</p>
+    <div class="steps">
+      <div class="step" data-step="upload"><span class="dot"></span>Uploading video</div>
+      <div class="step" data-step="audio"><span class="dot"></span>Extracting audio</div>
+      <div class="step" data-step="transcribe"><span class="dot"></span>Transcribing speech</div>
+      <div class="step" data-step="seo"><span class="dot"></span>Generating SEO package</div>
+    </div>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <p class="progress-pct" id="progressPct">0%</p>
+  </section>
+
+  <!-- ============ RESULTS DASHBOARD ============ -->
+  <section class="results" id="results" hidden>
+
+    <div class="panel transcript-panel">
+      <div class="panel-head">
+        <p class="eyebrow">transcript preview</p>
+        <button class="copy-btn" data-copy="transcript">Copy</button>
+      </div>
+      <p class="transcript-text" id="transcriptText"></p>
+    </div>
+
+    <div class="score-strip" id="scoreStrip">
+      <div class="score-ring">
+        <svg viewBox="0 0 100 100" width="88" height="88">
+          <circle cx="50" cy="50" r="42" class="ring-track"/>
+          <circle cx="50" cy="50" r="42" class="ring-fill" id="ringFill"/>
+        </svg>
+        <span class="score-num" id="seoScoreNum">--</span>
+      </div>
+      <div class="score-meta">
+        <p class="score-label">SEO Score</p>
+        <p class="score-detail" id="ctrDetail">Estimated CTR: —</p>
+      </div>
+    </div>
+
+    <div class="panel" id="titlesPanel">
+      <div class="panel-head">
+        <p class="eyebrow">titles</p>
+        <button class="copy-btn" data-copy="titles">Copy all</button>
+      </div>
+      <p class="panel-sub">Long-form titles</p>
+      <ol class="list list-titles" id="titlesList"></ol>
+      <p class="panel-sub">Shorts titles</p>
+      <ol class="list list-titles" id="shortsList"></ol>
+    </div>
+
+    <div class="panel" id="descPanel">
+      <div class="panel-head">
+        <p class="eyebrow">descriptions</p>
+        <button class="copy-btn" data-copy="descriptions">Copy all</button>
+      </div>
+      <div class="desc-cards" id="descCards"></div>
+    </div>
+
+    <div class="panel" id="hashtagsPanel">
+      <div class="panel-head">
+        <p class="eyebrow">hashtags</p>
+        <button class="copy-btn" data-copy="hashtags">Copy all</button>
+      </div>
+      <div class="chip-cloud" id="hashtagsCloud"></div>
+    </div>
+
+    <div class="panel" id="tagsPanel">
+      <div class="panel-head">
+        <p class="eyebrow">tags</p>
+        <button class="copy-btn" data-copy="tags">Copy all</button>
+      </div>
+      <div class="chip-cloud chip-cloud-alt" id="tagsCloud"></div>
+    </div>
+
+    <div class="panel" id="thumbPanel">
+      <div class="panel-head">
+        <p class="eyebrow">thumbnail ideas</p>
+        <button class="copy-btn" data-copy="thumbnail">Copy all</button>
+      </div>
+      <div class="thumb-ideas" id="thumbIdeas"></div>
+      <p class="panel-sub">Viral hook (first 5 seconds)</p>
+      <p class="hook-text" id="hookText"></p>
+    </div>
+
+    <div class="panel" id="analysisPanel">
+      <div class="panel-head">
+        <p class="eyebrow">seo analysis</p>
+        <button class="copy-btn" data-copy="analysis">Copy all</button>
+      </div>
+      <div class="analysis-grid" id="analysisGrid"></div>
+      <p class="panel-sub">Ways to sharpen the titles</p>
+      <ul class="tips-list" id="tipsList"></ul>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-secondary" id="regenBtn">↻ Generate again</button>
+      <button class="btn-secondary" id="exportTxt">Export .txt</button>
+      <button class="btn-secondary" id="exportJson">Export .json</button>
+      <button class="btn-ghost" id="startOverBtn">Start over</button>
+    </div>
+  </section>
+
+  <p class="toast" id="toast" hidden></p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
